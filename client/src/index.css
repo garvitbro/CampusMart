@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Styles ─── */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply font-sans text-gray-800 bg-gray-50 antialiased;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-primary-200 text-primary-900;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary-300 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary-400;
+  }
+}
+
+/* ─── Component Layer ─── */
+@layer components {
+  /* Skeleton shimmer effect */
+  .skeleton {
+    @apply bg-gray-200 rounded animate-shimmer;
+    background-image: linear-gradient(
+      90deg,
+      #e5e7eb 0%,
+      #f3f4f6 40%,
+      #e5e7eb 80%
+    );
+    background-size: 200% 100%;
+  }
+
+  /* Glass morphism card */
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/30 rounded-2xl shadow-card;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-900 to-primary-600;
+  }
+
+  /* Price tag style */
+  .price-tag {
+    @apply text-primary-900 font-bold text-lg;
+  }
+
+  /* Condition badge styles */
+  .badge-new {
+    @apply bg-emerald-100 text-emerald-700 border border-emerald-200;
+  }
+  .badge-like-new {
+    @apply bg-blue-100 text-blue-700 border border-blue-200;
+  }
+  .badge-good {
+    @apply bg-amber-100 text-amber-700 border border-amber-200;
+  }
+  .badge-fair {
+    @apply bg-orange-100 text-orange-700 border border-orange-200;
+  }
+
+  /* Hot deal badge */
+  .badge-hot {
+    @apply bg-gradient-to-r from-red-500 to-orange-500 text-white font-semibold;
+  }
+
+  /* Sold overlay */
+  .sold-overlay {
+    @apply absolute inset-0 bg-gray-900/60 flex items-center justify-center rounded-t-xl z-10;
+  }
+
+  /* Input focus ring */
+  .input-ring {
+    @apply focus:ring-2 focus:ring-primary-300 focus:border-primary-500 focus:outline-none transition-all;
+  }
+}
+
+/* ─── Utility Layer ─── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
